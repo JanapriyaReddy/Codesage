@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CodeSage – Practice coding with an AI tutor</title>
+<meta name="description" content="CodeSage is a LeetCode and GeeksforGeeks style coding practice app. Pick a problem, write code in Python, JavaScript, Java, C, C++, Go, C# or Ruby, run it, submit against test cases, and ask Sage, a voice AI tutor, to explain errors and doubts in English, Telugu or Hindi.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#0d1117;--p:#161b22;--p2:#1c232d;--bd:#2b3340;--tx:#e6edf3;--mu:#8b98a9;--pr:#7c6cff;--ok:#2ea043;--bad:#f85149;--wn:#d29922}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f6f8fa;--p:#fff;--p2:#eef1f5;--bd:#d0d7de;--tx:#1f2328;--mu:#59636e}}
+*{box-sizing:border-box}html{height:100%}body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{display:flex;gap:10px;align-items:center;padding:8px 14px;background:var(--p);border-bottom:1px solid var(--bd)}
+nav b{font-size:17px;margin-right:auto}nav .xp{color:var(--wn);font-weight:700}
+select,input,textarea,button{font:inherit;color:var(--tx)}select,.in{background:var(--p2);border:1px solid var(--bd);border-radius:7px;padding:6px 8px}
+.btn{border:1px solid var(--bd);background:var(--p2);padding:7px 14px;border-radius:7px;cursor:pointer;font-weight:600}.btn.pr{background:var(--pr);border-color:var(--pr)}.btn.ok{background:var(--ok);border-color:var(--ok)}.btn:disabled{opacity:.5}
+main{flex:1;display:grid;grid-template-columns:270px minmax(0,1.5fr) minmax(300px,1fr);min-height:0}
+@media(max-width:1100px){body{height:auto}main{display:block}aside,section,#chat{height:auto;max-height:none}}
+aside,section,#chat{overflow:auto;border-right:1px solid var(--bd);padding:10px;min-height:0}
+.pi{padding:8px;border-radius:7px;cursor:pointer;display:flex;gap:8px;align-items:center}.pi:hover,.pi.on{background:var(--p2)}.pi span:nth-child(2){flex:1}
+.d{font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px}.Easy{color:var(--ok)}.Medium{color:var(--wn)}.Hard{color:var(--bad)}
+#desc{white-space:pre-wrap;background:var(--p);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:8px}
+#ed{width:100%;height:280px;background:var(--p);border:1px solid var(--bd);border-radius:10px;padding:10px;font:13.5px/1.55 ui-monospace,Consolas,monospace;tab-size:2;resize:vertical}
+#stdin{width:100%;height:60px;background:var(--p);border:1px solid var(--bd);border-radius:8px;padding:8px;font:13px ui-monospace,Consolas,monospace}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.res{background:var(--p);border:1px solid var(--bd);border-left:4px solid var(--bd);border-radius:8px;padding:8px;margin:6px 0;white-space:pre-wrap;word-break:break-word;font:13px ui-monospace,Consolas,monospace}.res.ok{border-left-color:var(--ok)}.res.no{border-left-color:var(--bad)}
+#chat{display:flex;flex-direction:column;border-right:0;background:var(--p)}#msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.m{max-width:95%;padding:8px 11px;border-radius:12px;white-space:pre-wrap;word-break:break-word}.m.u{align-self:flex-end;background:var(--pr)}.m.a{align-self:flex-start;background:var(--p2);border:1px solid var(--bd)}.m pre{background:#0006;padding:8px;border-radius:8px;overflow:auto;margin:6px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{background:var(--p2);border:1px solid var(--bd);border-radius:99px;padding:3px 10px;cursor:pointer;font-size:12.5px}
+#ci{display:flex;gap:6px}#ci input{flex:1}.rec{animation:b 1s infinite}@keyframes b{50%{opacity:.4}}
+#mod{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}#mod[hidden]{display:none}#set[hidden]{display:none!important}#mb{background:var(--p);border:1px solid var(--bd);border-radius:12px;padding:14px;width:min(640px,100%);max-height:90vh;overflow:auto}#mb input,#mb textarea,#mb select{width:100%;margin:4px 0}#mb textarea{background:var(--p2);border:1px solid var(--bd);border-radius:7px;padding:6px;min-height:70px;font:13px ui-monospace,Consolas,monospace}.trow{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:start}.trow textarea{min-height:48px}
+.btn.pr,.btn.ok,.m.u{color:#fff}
+#edw{display:flex;height:300px;background:var(--p);border:1px solid var(--bd);border-radius:10px;overflow:hidden;resize:vertical}
+#ln{margin:0;padding:10px 8px;min-width:42px;text-align:right;color:var(--mu);overflow:hidden;user-select:none;border-right:1px solid var(--bd);font:13.5px/1.55 ui-monospace,Consolas,monospace}
+#edw #ed{flex:1;min-width:0;height:100%;border:0;border-radius:0;resize:none;white-space:pre}
+@media(max-width:1100px){aside{max-height:40vh}}
+</style></head><body>
+<nav><b>🦉 CodeSage</b><select id="lang"></select><select id="sp"><option value="English|en-IN">🔊 English</option><option value="Telugu|te-IN">🔊 తెలుగు</option><option value="Hindi|hi-IN">🔊 हिन्दी</option></select><button class="btn" id="vt">🔊</button><button class="btn" id="cfg" title="Settings: Google Gemini API key">⚙️</button><span class="xp" id="xp"></span></nav>
+<main>
+<aside><button class="btn pr" id="addp" style="width:100%;margin-bottom:6px">➕ Add your own problem</button><input class="in" id="q1" placeholder="Search problems…" style="width:100%;margin-bottom:6px"><select id="df" style="width:100%;margin-bottom:6px"><option>All</option><option>Easy</option><option>Medium</option><option>Hard</option></select><div id="pl"></div></aside>
+<section><div id="desc">Pick a problem to start 👈
+
+JavaScript runs for real in your browser. Other languages are run by Sage’s AI interpreter in this hosted version.</div>
+<div id="edw"><pre id="ln" aria-hidden="true">1</pre><textarea id="ed" spellcheck="false" wrap="off" aria-label="Code editor"></textarea></div>
+<div class="row"><button class="btn" id="run" title="Ctrl+Enter">▶ Run</button><button class="btn ok" id="sub" title="Ctrl+Shift+Enter">✔ Submit</button><button class="btn" id="ask">🙋 Doubt on this line</button><button class="btn" id="rst">↺ Reset</button></div>
+<small style="color:var(--mu)">Custom input (used by Run; empty = problem sample)</small><textarea id="stdin"></textarea><div id="out"></div></section>
+<div id="chat"><b>🦉 Sage — your AI tutor</b><div id="msgs"></div>
+<div class="chips"><button id="hint">💡 Hint (0/3)</button><button>Explain this problem simply</button><button>Teach me the concept behind this</button><button>Show me the full solution with explanation</button><button>What is the time complexity?</button></div>
+<div id="ci"><input class="in" id="q" placeholder="Ask any doubt…"><button class="btn" id="mic">🎙️</button><button class="btn pr" id="send">Send</button></div></div>
+</main>
+<div id="set" hidden style="position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:30;padding:12px"><div style="background:var(--p);border:1px solid var(--bd);border-radius:12px;padding:14px;width:min(420px,100%)"><b>AI settings for Sage</b><p style="color:var(--mu)">Use a local Gemini key for private testing, or leave blank to use the deployed server API.</p><input class="in" id="skey" type="password" placeholder="Paste Google AI Studio Gemini API key" autocomplete="off" style="width:100%;margin-top:8px"><p style="color:var(--mu);font-size:12px;margin:8px 0 0">For local use, the key is saved in this browser. For a deployed site, use the server-side GEMINI_API_KEY environment variable instead.</p><div class="row"><button class="btn pr" id="ssave">Save</button><button class="btn" id="sx">Cancel</button></div></div></div>
+<div id="mod" hidden><div id="mb"><b style="font-size:16px">➕ Add your own problem</b>
+<input class="in" id="mt" placeholder="Problem title"><div class="row"><select id="mdf"><option>Easy</option><option>Medium</option><option>Hard</option></select><input class="in" id="mtp" placeholder="Topic (e.g. Arrays)" style="flex:1;width:auto"></div>
+<textarea id="md" placeholder="Describe the problem, including the input and output format (programs read stdin and print to stdout)"></textarea>
+<div class="row"><b>Test cases</b><button class="btn" id="gen">✨ Let Sage write tests</button><button class="btn" id="addt">+ Add test</button></div><div id="trs"></div>
+<div id="merr" style="color:var(--wn);min-height:20px"></div><div class="row"><button class="btn pr" id="msave">Save &amp; solve</button><button class="btn" id="mx">Cancel</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s),h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const LG={python:["Python",`import sys\ndata = sys.stdin.read().split()\n# write your solution here\n`],javascript:["JavaScript",`const lines = require("fs").readFileSync(0, "utf8").trim().split("\\n");\n// write your solution here\n`],java:["Java",`import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    // write your solution here\n  }\n}\n`],c:["C",`#include <stdio.h>\nint main() {\n  // write your solution here\n  return 0;\n}\n`],cpp:["C++",`#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n  // write your solution here\n  return 0;\n}\n`],go:["Go",`package main\n\nimport "fmt"\n\nfunc main() {\n  var n int\n  fmt.Scan(&n)\n  fmt.Println(n)\n}\n`],csharp:["C#",`using System;\nclass Program {\n  static void Main() {\n    // write your solution here\n  }\n}\n`],ruby:["Ruby",`data = STDIN.read.split\n# write your solution here\n`]};
+let P=[],cur=null,hints=0,hist=[],last="",voice=true,S={solved:{},xp:0},rec=null;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("cs")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("cs",JSON.stringify(S))}catch(e){}},store=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lang=()=>$("#lang").value,spk=()=>$("#sp").value.split("|");
+Object.entries(LG).forEach(([k,v])=>$("#lang").add(new Option(v[0],k)));$("#lang").value=store("cs_lang")||"javascript";
+const xp=()=>$("#xp").textContent="⭐ "+S.xp+" XP · ✅ "+Object.keys(S.solved).length+" solved";xp();
+const PROBLEMS=[
+{"id":"sum","title":"Sum of Two Numbers","diff":"Easy","topic":"Basics","desc":"Read two integers a and b and print their sum.\n\nInput: a b on one line.\nOutput: a single integer.","tests":[["2 3","5"],["-5 10","5"],["100 200","300"],["0 0","0"]]},
+{"id":"evenodd","title":"Even or Odd","diff":"Easy","topic":"Basics","desc":"Read an integer n. Print Even if it is even, otherwise Odd.","tests":[["4","Even"],["7","Odd"],["0","Even"],["-3","Odd"]]},
+{"id":"fact","title":"Factorial","diff":"Easy","topic":"Loops","desc":"Read n (0 <= n <= 12) and print n!.","tests":[["5","120"],["0","1"],["10","3628800"],["12","479001600"]]},
+{"id":"rev","title":"Reverse a String","diff":"Easy","topic":"Strings","desc":"Read one word (no spaces) and print it reversed.","tests":[["hello","olleh"],["CodeSage","egaSedoC"],["a","a"],["racecar","racecar"]]},
+{"id":"pal","title":"Palindrome Check","diff":"Easy","topic":"Strings","desc":"Read one word. Print YES if it reads the same backwards, else NO.","tests":[["madam","YES"],["hello","NO"],["a","YES"],["abca","NO"]]},
+{"id":"vowel","title":"Count Vowels","diff":"Easy","topic":"Strings","desc":"Read one lowercase word and print the number of vowels (a, e, i, o, u).","tests":[["education","5"],["rhythm","0"],["aeiou","5"],["sage","2"]]},
+{"id":"prime","title":"Prime Check","diff":"Easy","topic":"Math","desc":"Read n (1 <= n <= 1000000). Print Prime or Not Prime.","tests":[["7","Prime"],["1","Not Prime"],["100","Not Prime"],["97","Prime"],["999983","Prime"]]},
+{"id":"fib","title":"Nth Fibonacci","diff":"Easy","topic":"Recursion","desc":"fib(0)=0, fib(1)=1. Read n (0 <= n <= 40) and print fib(n).","tests":[["10","55"],["1","1"],["30","832040"],["40","102334155"]]},
+{"id":"max","title":"Maximum in Array","diff":"Easy","topic":"Arrays","desc":"Input: n on the first line, then n integers on the second line.\nPrint the largest value.","tests":[["5\n3 9 2 7 1","9"],["3\n-5 -2 -9","-2"],["1\n42","42"],["6\n1 1 1 1 1 2","2"]]},
+{"id":"fizz","title":"FizzBuzz","diff":"Easy","topic":"Loops","desc":"Read n. For each i from 1 to n print FizzBuzz (divisible by 15), Fizz (by 3), Buzz (by 5), else the number. One per line.","tests":[["5","1\n2\nFizz\n4\nBuzz"],["15","1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz"],["1","1"]]},
+{"id":"twosum","title":"Two Sum","diff":"Medium","topic":"Arrays","desc":"Input: n, then n integers, then a target. Print the 0-based indices i j (i < j) of the two numbers adding to target. Exactly one answer exists.","tests":[["4\n2 7 11 15\n9","0 1"],["3\n3 2 4\n6","1 2"],["2\n3 3\n6","0 1"],["5\n-1 -2 -3 -4 -5\n-8","2 4"]]},
+{"id":"bsearch","title":"Binary Search","diff":"Medium","topic":"Searching","desc":"Input: n, then n sorted distinct integers, then a target. Print the index of target or -1. Aim for O(log n).","tests":[["6\n-1 0 3 5 9 12\n9","4"],["6\n-1 0 3 5 9 12\n2","-1"],["1\n5\n5","0"],["8\n1 2 3 4 5 6 7 8\n8","7"]]},
+{"id":"paren","title":"Valid Parentheses","diff":"Medium","topic":"Stacks","desc":"Read a string made only of ()[]{}. Print YES if brackets are balanced and correctly nested, else NO.","tests":[["()[]{}","YES"],["(]","NO"],["([)]","NO"],["{[]}","YES"],["(","NO"]]},
+{"id":"kadane","title":"Maximum Subarray Sum","diff":"Medium","topic":"Dynamic Programming","desc":"Input: n, then n integers. Print the largest sum of a contiguous non-empty subarray.","tests":[["9\n-2 1 -3 4 -1 2 1 -5 4","6"],["1\n1","1"],["5\n5 4 -1 7 8","23"],["3\n-3 -1 -2","-1"]]}
+];
+let CP=[];try{CP=JSON.parse(localStorage.getItem("cs_custom")||"[]")}catch(e){}const ALL=()=>[...PROBLEMS,...CP];
+let sample=null;
+async function ai(input,json){
+ const ask=json?input+"\n\nReturn ONLY valid JSON, with no markdown fences and no extra text.":input;
+ const localKey=store("cs_gemini_key");
+ let r,d;
+ if(localKey){
+  r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",{
+   method:"POST",
+   headers:{"content-type":"application/json","x-goog-api-key":localKey},
+   body:JSON.stringify({
+    contents:[{role:"user",parts:[{text:ask}]}],
+    generationConfig:{temperature:0.2,maxOutputTokens:4000,...(json?{responseMimeType:"application/json"}:{})}
+   })
+  });
+  d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error?.message||"Gemini request failed. Check your API key and AI Studio project.");
+  const candidate=d.candidates?.[0];
+  if(!candidate)throw new Error(d.promptFeedback?.blockReason||"Gemini returned no response. Try changing the prompt.");
+  const t=(candidate.content?.parts||[]).map(x=>x.text||"").join("");
+  if(!t)throw new Error("Gemini returned an empty response.");
+  if(!json)return t;
+  try{return JSON.parse(t.trim())}catch(e){const m=t.match(/[\[{][\s\S]*[\]}]/);if(m)return JSON.parse(m[0]);throw new Error("Gemini did not return valid JSON. Please try again.")}
+ }
+ let code=store("cs_code");
+ if(!code){code=(prompt("Enter the CodeSage access code")||"").trim();if(!code)throw new Error("An access code is needed to use Sage.");try{localStorage.setItem("cs_code",code)}catch(e){}}
+ r=await fetch("/api/sage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt:ask,code,json:!!json})});
+ d=await r.json().catch(()=>({}));
+ if(r.status===401){try{localStorage.removeItem("cs_code")}catch(e){}}
+ if(!r.ok)throw new Error(d.error||"Sage request failed");
+ if(!json)return d.text;
+ try{return JSON.parse(d.text.trim())}catch(e){const m=d.text.match(/[\[{][\s\S]*[\]}]/);if(m)return JSON.parse(m[0]);throw new Error("Gemini did not return valid JSON. Please try again.")}
+}
+function execJS(code,stdin){const out=[],t=performance.now(),p=x=>typeof x==="object"?JSON.stringify(x):String(x),log=(...x)=>out.push(x.map(p).join(" "));
+ try{new Function("require","console",code)(m=>m==="fs"?{readFileSync:()=>stdin}:{},{log,error:log,warn:log,info:log});return{status:"Accepted",ok:true,stdout:out.join("\n"),stderr:"",compile:"",time:((performance.now()-t)/1000).toFixed(3)}}
+ catch(e){return{status:"Runtime Error",ok:false,stdout:out.join("\n"),stderr:e.name+": "+e.message,compile:""}}}
+function runJS(code,stdin){return new Promise(done=>{let w,timer;try{w=new Worker(URL.createObjectURL(new Blob([execJS+";onmessage=e=>postMessage(execJS(...e.data))"],{type:"text/javascript"})))}catch(e){return done(execJS(code,stdin))}
+ const end=r=>{clearTimeout(timer);w.terminate();done(r)};
+ timer=setTimeout(()=>end({status:"Time Limit Exceeded",ok:false,stdout:"",stderr:"Stopped after 4 seconds. Check for a loop that never ends.",compile:""}),4000);
+ w.onmessage=e=>end(e.data);w.onerror=e=>{e.preventDefault();end(execJS(code,stdin))};w.postMessage([code,stdin])})}
+async function runCode(lang,code,stdin){
+ if(lang==="javascript")return runJS(code,stdin);
+ const d=await ai(`You are a strict ${lang} compiler and interpreter. Execute the program exactly as a real machine would. If it has syntax or type errors, report them like the real compiler does. Return ONLY JSON: {"status":"Accepted"|"Compilation Error"|"Runtime Error","stdout":"","stderr":"","compile":""}\n\nstdin:\n${stdin}\n\n${lang} code:\n${code}`,true);
+ return{status:d.status,ok:d.status==="Accepted",stdout:d.stdout||"",stderr:d.stderr||"",compile:d.compile||""}}
+async function submit(b){const p=ALL().find(x=>x.id===b.id);let outs;
+ if(b.lang==="javascript")outs=await Promise.all(p.tests.map(t=>runCode("javascript",b.code,t[0])));
+ else{const d=await ai(`You are a strict ${b.lang} compiler and interpreter. Run this program once for EACH stdin below, exactly as a real machine would. Return ONLY JSON: {"runs":[{"status":"Accepted"|"Compilation Error"|"Runtime Error","stdout":"","error":""}]} with one entry per input, in order.\nInputs: ${JSON.stringify(p.tests.map(t=>t[0]))}\n\nCode:\n${b.code}`,true);outs=p.tests.map((_,i)=>{const r=d.runs?.[i]||{};return{status:r.status||"Runtime Error",ok:r.status==="Accepted",stdout:r.stdout||"",stderr:r.error||"",compile:""}})}
+ const results=p.tests.map(([i,o],n)=>{const r=outs[n],ok=r.ok&&r.stdout.trim()===o.trim(),hide=n>=2;return{ok,status:ok?"Accepted":(r.ok?"Wrong Answer":r.status),hidden:hide,input:hide?null:i,expected:hide?null:o,got:hide?null:r.stdout,err:r.compile||r.stderr}});
+ return{passed:results.filter(r=>r.ok).length,total:results.length,results}}
+async function chatAI({messages,ctx,speak,mode}){const sys=`You are Sage, a warm, patient coding tutor inside a LeetCode-style practice site for college students. LANGUAGE RULE: write your ENTIRE reply in ${speak}, using its native script (తెలుగు for Telugu, हिन्दी for Hindi), even if earlier messages in this conversation were in English. Only code and programming keywords stay in English. Answer like ChatGPT: give complete, direct, helpful answers to anything the student asks, including full working solutions with code in fenced code blocks using triple backticks (in the language they selected) followed by a clear step-by-step explanation and the time complexity. You can also answer any other programming, computer science or general question, even if unrelated to the current problem. For errors, explain what went wrong in plain words, point to the line, and show the corrected code. Use plain text (no markdown headings or bold); short numbered steps are fine. ${mode}\nProblem: ${ctx.problem}\nLanguage: ${ctx.lang}\nStudent’s code:\n${(ctx.code||"").slice(0,3500)}\nLast run output / errors:\n${(ctx.last||"none").slice(0,1200)}`;
+ const text=await ai(sys+"\n\nConversation so far:\n"+messages.slice(-10).map(m=>(m.role==="user"?"Student: ":"Sage: ")+m.content).join("\n")+"\n\nWrite Sage’s next reply, entirely in "+speak+" (native script).");return{text}}
+async function api(u,b){if(u==="/api/problems")return ALL().map(({tests,...p})=>({...p,sample:tests[0]}));if(u==="/api/run")return runCode(b.lang,b.code,b.stdin);if(u==="/api/submit")return submit(b);return chatAI(b)}
+function list(){const t=$("#q1").value.toLowerCase(),f=$("#df").value,box=$("#pl");box.textContent="";P.filter(p=>(f==="All"||p.diff===f)&&(p.title+p.topic).toLowerCase().includes(t)).forEach(p=>{const d=h("div","pi"+(cur&&cur.id===p.id?" on":""));d.append(h("span",null,S.solved[p.id]?"✅":"○"),h("span",null,(p.custom?"⭐ ":"")+p.title),h("span","d "+p.diff,p.diff));if(p.custom){const x=h("span",null,"✕");x.title="Delete";x.style.cursor="pointer";x.onclick=e=>{e.stopPropagation();if(x.textContent==="✕"){x.textContent="Sure?";setTimeout(()=>{x.textContent="✕"},2500)}else{CP=CP.filter(c=>c.id!==p.id);saveCP();if(cur&&cur.id===p.id){cur=null;$("#desc").textContent="Pick a problem to start 👈"}reload()}};d.appendChild(x)}d.onclick=()=>pick(p);box.appendChild(d)})}
+$("#q1").oninput=$("#df").onchange=list;
+const key=()=>"cs_"+cur.id+"_"+lang();
+function pick(p){cur=p;hints=0;hist=[];last="";$("#hint").textContent="💡 Hint (0/3)";$("#desc").textContent=p.title+"  ["+p.diff+" · "+p.topic+"]\n\n"+p.desc+"\n\nSample input:\n"+p.sample[0]+"\nSample output:\n"+p.sample[1];$("#out").textContent="";$("#msgs").textContent="";msg("a","Let’s solve “"+p.title+"”. Stuck? Ask me anything, tap Hint, or put the cursor on a confusing line and press “Doubt on this line”.");load();list()}
+const nums=()=>{$("#ln").textContent=$("#ed").value.split("\n").map((_,i)=>i+1).join("\n")+"\n";$("#ln").scrollTop=$("#ed").scrollTop};
+$("#ed").onscroll=()=>$("#ln").scrollTop=$("#ed").scrollTop;
+function load(){if(cur)$("#ed").value=store(key())??LG[lang()][1];nums()}
+$("#lang").onchange=()=>{try{localStorage.setItem("cs_lang",lang())}catch(e){}load()};
+$("#ed").oninput=()=>{nums();try{localStorage.setItem(key(),$("#ed").value)}catch(e){}};
+$("#ed").onkeydown=e=>{const t=e.target,a=t.selectionStart,put=x=>{e.preventDefault();t.setRangeText(x,a,t.selectionEnd,"end");t.oninput()};
+ if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$(e.shiftKey?"#sub":"#run").click()}
+ else if(e.key==="Tab"&&!e.shiftKey)put("  ");
+ else if(e.key==="Enter"){const l=t.value.slice(0,a).split("\n").pop();put("\n"+l.match(/^\s*/)[0]+(/[{:(\[]\s*$/.test(l)?"  ":""))}};
+$("#rst").onclick=()=>{try{localStorage.removeItem(key())}catch(e){}load()};
+function msg(r,t){const m=h("div","m "+r);t.split(/```[\w+#-]*\n?/).forEach((p,i)=>{if(i%2)m.appendChild(h("pre",null,p.trim()));else if(p.trim())m.appendChild(document.createTextNode(p.trim()))});$("#msgs").appendChild(m);$("#msgs").scrollTop=1e9;return m}
+let VO=[];const loadV=()=>{VO=speechSynthesis.getVoices()};if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
+const pickV=c=>{const n=x=>x.lang.replace("_","-").toLowerCase();return VO.find(v=>n(v)===c.toLowerCase())||VO.find(v=>n(v).startsWith(c.slice(0,2).toLowerCase()))};
+async function say(t){if(!voice||!window.speechSynthesis)return;speechSynthesis.cancel();
+ let txt=t.replace(/```[\s\S]*?```/g," code shown on screen. ").replace(/[`*#_>]/g,""),code=spk()[1],v=pickV(code);
+ if(!v&&code!=="en-IN"){try{txt=await ai("Transliterate this "+spk()[0]+" text into English (Latin) letters exactly as it sounds, so an Indian-English voice can read it aloud. Return only the transliteration:\n\n"+txt.slice(0,1200))}catch(e){}code="en-IN";v=pickV("en-IN");
+  if(!say.w){say.w=1;msg("a","ℹ️ This device has no "+spk()[0]+" voice, so I read it in English letters. For the real voice: Android → Settings › Text-to-speech › Google › Install voice data. Windows → Settings › Time & language › Speech › Add voices.")}}
+ txt.split(/(?<=[.!?।])\s+/).filter(x=>x.trim()).forEach(c=>{const u=new SpeechSynthesisUtterance(c);u.lang=code;if(v)u.voice=v;speechSynthesis.speak(u)})}
+$("#sp").addEventListener("change",()=>{say.w=0});
+$("#vt").onclick=()=>{voice=!voice;$("#vt").textContent=voice?"🔊":"🔇";if(!voice)speechSynthesis.cancel()};
+async function chat(q,mode){if(!cur)return msg("a","Pick a problem first 🙂");msg("u",q);const mine=hist;mine.push({role:"user",content:q});const w=msg("a","Sage is thinking…");
+ try{const d=await api("/api/chat",{messages:hist,mode,speak:spk()[0],ctx:{problem:cur.title+": "+cur.desc,lang:LG[lang()][0],code:$("#ed").value,last}});if(mine!==hist)return;w.remove();msg("a",d.text);mine.push({role:"assistant",content:d.text});say(d.text)}catch(e){w.textContent="⚠️ "+e.message;mine.pop()}}
+const send=()=>{const v=$("#q").value.trim();if(v){$("#q").value="";chat(v)}};$("#send").onclick=send;$("#q").onkeydown=e=>{if(e.key==="Enter")send()};
+document.querySelectorAll(".chips button").forEach(b=>{if(b.id!=="hint")b.onclick=()=>chat(b.textContent)});
+$("#hint").onclick=()=>{hints=Math.min(3,hints+1);$("#hint").textContent=`💡 Hint (${hints}/3)`;chat("I need a hint please.",`Give hint level ${hints} of 3: `+["","a gentle nudge about the key idea only","the approach in plain steps, no code","a near-solution outline with one small code fragment, not the full answer"][hints]+" This is a hint request, so do not reveal the full solution.")};
+$("#ask").onclick=()=>{const e=$("#ed"),n=e.value.slice(0,e.selectionStart).split("\n").length,t=e.value.split("\n")[n-1].trim();if(!t)return msg("a","Click inside the line you are confused about, then press the button again.");chat(`I don’t understand line ${n}: ${t}`)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)$("#mic").hidden=true;
+$("#mic").onclick=()=>{if(rec){rec.stop();return}rec=new SR();rec.lang=spk()[1];rec.onresult=e=>{$("#q").value=e.results[0][0].transcript;send()};rec.onend=()=>{rec=null;$("#mic").classList.remove("rec")};rec.start();$("#mic").classList.add("rec")};
+function errBtn(o,txt){const b=h("button","btn pr","🧠 Ask Sage to explain this");b.onclick=()=>chat("Please explain this: "+txt.slice(0,600),"Explain the error or failure in simple words, point to the likely line, and show the corrected code.");o.appendChild(b)}
+$("#run").onclick=async()=>{if(!cur)return;const o=$("#out");o.textContent="Running…";$("#run").disabled=true;
+ try{const d=await api("/api/run",{lang:lang(),code:$("#ed").value,stdin:$("#stdin").value||cur.sample[0]});o.textContent="";const bad=d.compile||d.stderr||!d.ok&&d.status!=="Accepted"&&d.status!=="Wrong Answer";const txt=(d.compile||d.stderr||d.stdout||"(no output)");o.appendChild(h("div","res "+(d.compile||d.stderr?"no":"ok"),d.status+(d.time?"  · "+d.time+"s":"")+"\n"+txt));last=d.status+"\n"+txt;if(d.compile||d.stderr)errBtn(o,txt)}catch(e){o.textContent="⚠️ "+e.message}$("#run").disabled=false};
+$("#sub").onclick=async()=>{if(!cur)return;const o=$("#out");o.textContent="Judging…";$("#sub").disabled=true;
+ try{const d=await api("/api/submit",{lang:lang(),code:$("#ed").value,id:cur.id});o.textContent="";const all=d.passed===d.total,t=h("b",null,all?`✅ Accepted — ${d.passed}/${d.total} tests passed`:`❌ ${d.passed}/${d.total} tests passed`);t.style.color=all?"var(--ok)":"var(--bad)";o.appendChild(t);
+  d.results.forEach((r,i)=>o.appendChild(h("div","res "+(r.ok?"ok":"no"),`Test ${i+1}${r.hidden?" (hidden)":""}: ${r.status}`+(r.hidden||r.ok?"":`\nInput: ${r.input}\nExpected: ${r.expected}\nGot: ${r.got||r.err}`))));
+  const f=d.results.find(r=>!r.ok);last=all?"All tests passed":"Failed: "+f.status+" "+(f.err||"");
+  if(all){if(!S.solved[cur.id]){S.solved[cur.id]=1;const g={Easy:10,Medium:20,Hard:30}[cur.diff]+(3-hints)*3;S.xp+=g;save();xp();list();msg("a","🎉 Accepted! +"+g+" XP. Want to see a more optimal approach?");say("Accepted! Well done.")}}else errBtn(o,last)}catch(e){o.textContent="⚠️ "+e.message}$("#sub").disabled=false};
+const fillKey=()=>$("#skey").value=store("cs_gemini_key")||"";
+$("#cfg").onclick=()=>{fillKey();$("#set").hidden=false};
+$("#sx").onclick=()=>$("#set").hidden=true;
+$("#ssave").onclick=()=>{try{const k=$("#skey").value.trim();if(k)localStorage.setItem("cs_gemini_key",k);else localStorage.removeItem("cs_gemini_key")}catch(e){}$("#set").hidden=true};
+const saveCP=()=>{try{localStorage.setItem("cs_custom",JSON.stringify(CP))}catch(e){}};
+function reload(){return api("/api/problems").then(d=>{P=d;list()}).catch(e=>$("#pl").textContent=e.message)}
+function tRow(i="",o=""){const r=h("div","trow"),a=h("textarea"),b=h("textarea");a.placeholder="Input (stdin)";b.placeholder="Expected output";a.value=i;b.value=o;const x=h("button","btn","✕");x.onclick=()=>r.remove();r.append(a,b,x);$("#trs").appendChild(r)}
+$("#addp").onclick=()=>{$("#mod").hidden=false;if(!$("#trs").children.length){tRow();tRow()}};
+$("#mx").onclick=()=>{$("#mod").hidden=true};$("#addt").onclick=()=>tRow();
+$("#gen").onclick=async()=>{const d=$("#md").value.trim();if(!d)return $("#merr").textContent="Write the problem description first.";$("#merr").textContent="Sage is writing test cases…";$("#gen").disabled=true;
+ try{const r=await ai(`Create 5 test cases (include edge cases) for this programming problem. Programs read from stdin and print to stdout. Return ONLY JSON: {"tests":[["stdin","expected stdout"]]}\n\nProblem: ${d}`,true);$("#trs").textContent="";(r.tests||[]).forEach(t=>tRow(String(t[0]),String(t[1])));$("#merr").textContent="Tests added — please check them."}catch(e){$("#merr").textContent="⚠️ "+(e.message||"Failed")}$("#gen").disabled=false};
+$("#msave").onclick=()=>{const title=$("#mt").value.trim(),desc=$("#md").value.trim(),tests=[...$("#trs").children].map(r=>[r.children[0].value.replace(/\s+$/,""),r.children[1].value.trim()]).filter(t=>t[1]);
+ if(!title||!desc)return $("#merr").textContent="Title and description are required.";if(!tests.length)return $("#merr").textContent="Add at least one test case with an expected output, or let Sage write them.";
+ const p={id:"c"+Date.now(),title,diff:$("#mdf").value,topic:$("#mtp").value.trim()||"Custom",desc,tests,custom:true};CP.push(p);saveCP();$("#mod").hidden=true;$("#mt").value=$("#md").value=$("#mtp").value="";$("#trs").textContent="";$("#merr").textContent="";reload().then(()=>pick(P.find(x=>x.id===p.id)))};
+reload();
+</script></body></html>
